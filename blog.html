@@ -1,0 +1,442 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>بلاگ و اخبار | Noghbeganiha SMP</title>
+	<link rel="preconnect" href="https://fonts.googleapis.com">
+	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+	<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;600;700;800;900&display=swap" rel="stylesheet">
+	
+	<style>
+		:root {
+			--bg-base: #08070d;
+			--bg-card: rgba(22, 18, 33, 0.75);
+			--bg-card-hover: rgba(30, 24, 46, 0.9);
+			--border-color: rgba(168, 85, 247, 0.2);
+			--border-hover: rgba(168, 85, 247, 0.45);
+			--primary-purple: #9d4edd;
+			--accent-purple: #c77dff;
+			--gold-accent: #f59e0b;
+			--emerald-green: #10b981;
+			--rose-red: #f43f5e;
+			--text-main: #f8fafc;
+			--text-muted: #94a3b8;
+		}
+
+		* {
+			box-sizing: border-box;
+			margin: 0;
+			padding: 0;
+			font-family: 'Vazirmatn', -apple-system, BlinkMacSystemFont, sans-serif;
+			-webkit-font-smoothing: antialiased;
+		}
+
+		body {
+			background-color: var(--bg-base);
+			color: var(--text-main);
+			line-height: 1.6;
+			overflow-x: hidden;
+			background-image: 
+				radial-gradient(ellipse 80% 50% at 50% -20%, rgba(123, 44, 191, 0.18), transparent),
+				radial-gradient(circle at 100% 40%, rgba(88, 28, 135, 0.12), transparent);
+			background-attachment: fixed;
+		}
+
+		a { text-decoration: none; color: inherit; }
+
+		.container {
+			width: 100%;
+			max-width: 1140px;
+			margin: 0 auto;
+			padding: 0 1.25rem;
+		}
+
+		/* Header */
+		header {
+			position: sticky;
+			top: 0;
+			z-index: 100;
+			backdrop-filter: blur(16px);
+			-webkit-backdrop-filter: blur(16px);
+			background: rgba(8, 7, 13, 0.85);
+			border-bottom: 1px solid var(--border-color);
+		}
+
+		.nav-wrapper {
+			display: flex;
+			align-items: center;
+			justify-content: space-between;
+			height: 74px;
+		}
+
+		.brand { display: flex; align-items: center; gap: 12px; }
+		.brand-logo { height: 38px; width: auto; image-rendering: pixelated; }
+
+		.nav-menu {
+			display: flex;
+			align-items: center;
+			gap: 2rem;
+			list-style: none;
+		}
+
+		.nav-link {
+			font-size: 0.95rem;
+			font-weight: 600;
+			color: var(--text-muted);
+			transition: color 0.2s ease;
+			position: relative;
+			padding: 6px 0;
+		}
+
+		.nav-link:hover, .nav-link.active { color: #ffffff; }
+
+		.nav-link.active::after {
+			content: '';
+			position: absolute;
+			bottom: 0;
+			left: 0;
+			right: 0;
+			height: 2px;
+			background: var(--accent-purple);
+			border-radius: 2px;
+			box-shadow: 0 0 8px var(--accent-purple);
+		}
+
+		.nav-actions { display: flex; align-items: center; gap: 12px; }
+
+		.nav-badge-pill {
+			display: inline-flex;
+			align-items: center;
+			gap: 8px;
+			background: rgba(168, 85, 247, 0.1);
+			border: 1px solid var(--border-color);
+			padding: 6px 14px;
+			border-radius: 9999px;
+			font-size: 0.85rem;
+			font-weight: 600;
+			color: var(--accent-purple);
+		}
+
+		.nav-badge-pill span.dot {
+			width: 8px;
+			height: 8px;
+			background-color: var(--emerald-green);
+			border-radius: 50%;
+			box-shadow: 0 0 8px var(--emerald-green);
+		}
+
+		.mobile-toggle {
+			display: none;
+			flex-direction: column;
+			gap: 5px;
+			background: transparent;
+			border: none;
+			cursor: pointer;
+			padding: 6px;
+			z-index: 110;
+		}
+
+		.mobile-toggle span {
+			width: 24px;
+			height: 2.5px;
+			background-color: var(--text-main);
+			border-radius: 2px;
+		}
+
+		/* Blog Page Intro */
+		.blog-hero {
+			padding: 3rem 0 2rem 0;
+		}
+
+		.blog-hero h1 {
+			font-size: 2rem;
+			font-weight: 900;
+			margin-bottom: 0.5rem;
+			background: linear-gradient(135deg, #fff 40%, var(--accent-purple) 100%);
+			-webkit-background-clip: text;
+			-webkit-text-fill-color: transparent;
+		}
+
+		.blog-hero p {
+			color: var(--text-muted);
+			font-size: 1.05rem;
+		}
+
+		/* Featured Blog Post */
+		.featured-post {
+			background: var(--bg-card);
+			border: 1px solid var(--border-color);
+			border-radius: 20px;
+			padding: 28px;
+			margin-bottom: 3.5rem;
+			display: grid;
+			grid-template-columns: 1.2fr 0.8fr;
+			gap: 24px;
+			align-items: center;
+			transition: border-color 0.25s;
+		}
+
+		.featured-post:hover { border-color: var(--border-hover); }
+
+		.featured-tag {
+			display: inline-block;
+			background: rgba(168, 85, 247, 0.15);
+			color: var(--accent-purple);
+			border: 1px solid var(--border-color);
+			padding: 4px 12px;
+			border-radius: 9999px;
+			font-size: 0.78rem;
+			font-weight: 700;
+			margin-bottom: 12px;
+		}
+
+		.featured-title {
+			font-size: 1.6rem;
+			font-weight: 800;
+			line-height: 1.4;
+			margin-bottom: 12px;
+		}
+
+		.featured-excerpt {
+			color: var(--text-muted);
+			font-size: 0.95rem;
+			margin-bottom: 20px;
+		}
+
+		.featured-meta {
+			display: flex;
+			align-items: center;
+			gap: 16px;
+			font-size: 0.82rem;
+			color: var(--text-muted);
+		}
+
+		.featured-thumb {
+			width: 100%;
+			height: 240px;
+			border-radius: 14px;
+			overflow: hidden;
+			background: #000;
+		}
+
+		.featured-thumb img {
+			width: 100%;
+			height: 100%;
+			object-fit: cover;
+		}
+
+		/* Regular Blog Grid */
+		.posts-grid {
+			display: grid;
+			grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+			gap: 1.5rem;
+			margin-bottom: 4rem;
+		}
+
+		.post-card {
+			background: var(--bg-card);
+			border: 1px solid var(--border-color);
+			border-radius: 16px;
+			padding: 22px;
+			display: flex;
+			flex-direction: column;
+			justify-content: space-between;
+			transition: all 0.25s ease;
+		}
+
+		.post-card:hover {
+			border-color: var(--border-hover);
+			background: var(--bg-card-hover);
+			transform: translateY(-3px);
+		}
+
+		.post-category {
+			font-size: 0.75rem;
+			color: var(--accent-purple);
+			font-weight: 700;
+			margin-bottom: 8px;
+		}
+
+		.post-title {
+			font-size: 1.15rem;
+			font-weight: 800;
+			line-height: 1.4;
+			margin-bottom: 8px;
+		}
+
+		.post-summary {
+			font-size: 0.88rem;
+			color: var(--text-muted);
+			margin-bottom: 18px;
+		}
+
+		.post-bottom {
+			display: flex;
+			align-items: center;
+			justify-content: space-between;
+			padding-top: 14px;
+			border-top: 1px solid rgba(255, 255, 255, 0.05);
+			font-size: 0.8rem;
+			color: var(--text-muted);
+		}
+
+		/* Footer */
+		footer {
+			border-top: 1px solid var(--border-color);
+			padding: 2.5rem 0;
+			background: rgba(6, 5, 10, 0.9);
+			text-align: center;
+			font-size: 0.88rem;
+			color: var(--text-muted);
+		}
+
+		@media (max-width: 768px) {
+			.featured-post { grid-template-columns: 1fr; }
+			.mobile-toggle { display: flex; }
+			.nav-menu {
+				position: fixed;
+				top: 74px;
+				right: -100%;
+				width: 100%;
+				height: calc(100vh - 74px);
+				background: rgba(8, 7, 13, 0.97);
+				backdrop-filter: blur(20px);
+				-webkit-backdrop-filter: blur(20px);
+				flex-direction: column;
+				align-items: center;
+				padding-top: 3rem;
+				gap: 2rem;
+				transition: right 0.3s ease;
+			}
+			.nav-menu.active { right: 0; }
+			.nav-badge-pill { display: none; }
+		}
+	</style>
+</head>
+<body>
+
+	<header>
+		<div class="container nav-wrapper">
+			<div class="brand">
+				<a href="index.html"><img src="logo.png" alt="NOGHBEGANIHA Logo" class="brand-logo"></a>
+			</div>
+			<ul class="nav-menu" id="nav-menu">
+				<li><a href="index.html" class="nav-link">خانه</a></li>
+				<li><a href="index.html#leaderboard" class="nav-link">لیدربورد</a></li>
+				<li><a href="shop.html" class="nav-link">شاپ</a></li>
+				<li><a href="blog.html" class="nav-link active">بلاگ</a></li>
+			</ul>
+			<div class="nav-actions">
+				<div class="nav-badge-pill">
+					<span class="dot"></span>
+					<span>نسخه ۱.۲۱.۱۱</span>
+				</div>
+				<button class="mobile-toggle" id="mobile-toggle" aria-label="Toggle navigation">
+					<span></span><span></span><span></span>
+				</button>
+			</div>
+		</div>
+	</header>
+
+	<main class="container">
+		<section class="blog-hero">
+			<h1>اخبار و یادداشت‌های نخبگانی‌ها</h1>
+			<p>آخرین رویدادها، تغییرات پچ‌ها و قوانین جهان سوروایول سرور</p>
+		</section>
+
+		<!-- پست برجسته و مهم -->
+		<article class="featured-post" id="featured-article">
+			<div>
+				<span class="featured-tag">رویداد ویژه</span>
+				<h2 class="featured-title">شمارش معکوس برای بازگشایی تالار اعجوبه‌ها و ابعاد ندر و اند</h2>
+				<p class="featured-excerpt">
+					طبق برنامه‌ریزی مدیریت سرور، دروازه ابعاد باستانی و چالش بزرگ تالار اعجوبه‌ها در روز ۱۱ دسامبر فعال خواهند شد. راهنمای آماده‌سازی تجهیزات و قوانین ورود را مطالعه کنید.
+				</p>
+				<div class="featured-meta">
+					<span>نویسنده: Soushiyans_Pro</span>
+					<span>•</span>
+					<span>زمان مطالعه: ۳ دقیقه</span>
+				</div>
+			</div>
+			<div class="featured-thumb">
+				<img src="blog-end.jpg" alt="Featured News Image">
+			</div>
+		</article>
+
+		<!-- شبکه پست‌های وبلاگ -->
+		<section>
+			<div class="posts-grid" id="posts-container"></div>
+		</section>
+	</main>
+
+	<footer>
+		<div class="container">
+			<p>تمام حقوق برای سرور <strong>SMP نخبگانی‌ها</strong> محفوظ است &copy; 2026</p>
+			<p style="font-size: 0.78rem; margin-top: 6px; color: #64748b;">طراحی شده برای تجربه سوروایول وانیلای بدون مرز</p>
+		</div>
+	</footer>
+
+	<script>
+		/* ==========================================================
+		   پست‌های بلاگ (آرایه ساده برای اضافه یا ویرایش مطالب)
+		   ========================================================== */
+		const BLOG_POSTS = [
+			{
+				id: 1,
+				category: "آپدیت سرور",
+				title: "راه‌اندازی نقشه سه‌بعدی BlueMap با رندر بلادرنگ",
+				summary: "سیستم رندر BlueMap فعال شد و بازیکنان هم‌اکنون می‌توانند مپ، ارتفاعات و سازه‌های خود را به صورت زنده بررسی کنند.",
+				date: "آذر ۱۴۰۵",
+				author: "Soushiyans_Pro"
+			},
+			{
+				id: 2,
+				category: "امنیت و ضد تقلب",
+				title: "پیکربندی GrimAC و بهینه‌سازی Paper 1.21",
+				summary: "سیستم ضد چیت پیشرفته بدون ایجاد لگ یا اختلال در مکانیک‌های کامبت و موومنت وانیلا فعال‌سازی شد.",
+				date: "آذر ۱۴۰۵",
+				author: "تیم فنی"
+			},
+			{
+				id: 3,
+				category: "راهنما و آموزش",
+				title: "قوانین کلی سوروایول: چطور بازی عادلانه داشته باشیم؟",
+				summary: "اصول کلایم نکردن زمین‌ها، حفظ تجربه سنتی وانیلا، احترام به چست‌های دیگران و قوانین TPA سرور.",
+				date: "آبان ۱۴۰۵",
+				author: "Soushiyans_Pro"
+			}
+		];
+
+		// رندر لیست پست‌ها
+		function renderBlogList() {
+			const container = document.getElementById('posts-container');
+			container.innerHTML = '';
+
+			BLOG_POSTS.forEach(post => {
+				const card = document.createElement('article');
+				card.className = 'post-card';
+				card.innerHTML = `
+					<div>
+						<div class="post-category">${post.category}</div>
+						<h3 class="post-title">${post.title}</h3>
+						<p class="post-summary">${post.summary}</p>
+					</div>
+					<div class="post-bottom">
+						<span>نویسنده: ${post.author}</span>
+						<span>${post.date}</span>
+					</div>
+				`;
+				container.appendChild(card);
+			});
+		}
+
+		// همبرگر منو
+		const mobileToggle = document.getElementById('mobile-toggle');
+		const navMenu = document.getElementById('nav-menu');
+		mobileToggle.addEventListener('click', () => navMenu.classList.toggle('active'));
+
+		renderBlogList();
+	</script>
+</body>
+</html>

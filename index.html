@@ -1,0 +1,1096 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>سرور ماینکرفت نخبگانی‌ها | Noghbeganiha SMP</title>
+	<link rel="preconnect" href="https://fonts.googleapis.com">
+	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+	<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;600;700;800;900&display=swap" rel="stylesheet">
+	
+	<style>
+		:root {
+			--bg-base: #08070d;
+			--bg-card: rgba(22, 18, 33, 0.75);
+			--bg-card-hover: rgba(30, 24, 46, 0.85);
+			--border-color: rgba(168, 85, 247, 0.2);
+			--border-hover: rgba(168, 85, 247, 0.45);
+			--primary-purple: #9d4edd;
+			--accent-purple: #c77dff;
+			--gold-accent: #f59e0b;
+			--emerald-green: #10b981;
+			--rose-red: #f43f5e;
+			--text-main: #f8fafc;
+			--text-muted: #94a3b8;
+		}
+
+		* {
+			box-sizing: border-box;
+			margin: 0;
+			padding: 0;
+			font-family: 'Vazirmatn', -apple-system, BlinkMacSystemFont, sans-serif;
+			-webkit-font-smoothing: antialiased;
+		}
+
+		body {
+			background-color: var(--bg-base);
+			color: var(--text-main);
+			line-height: 1.6;
+			overflow-x: hidden;
+			background-image: 
+				radial-gradient(ellipse 80% 50% at 50% -20%, rgba(123, 44, 191, 0.18), transparent),
+				radial-gradient(circle at 100% 40%, rgba(88, 28, 135, 0.12), transparent);
+			background-attachment: fixed;
+		}
+
+		a {
+			text-decoration: none;
+			color: inherit;
+		}
+
+		.container {
+			width: 100%;
+			max-width: 1140px;
+			margin: 0 auto;
+			padding: 0 1.25rem;
+		}
+
+		/* Header & Responsive Navbar */
+		header {
+			position: sticky;
+			top: 0;
+			z-index: 100;
+			backdrop-filter: blur(16px);
+			-webkit-backdrop-filter: blur(16px);
+			background: rgba(8, 7, 13, 0.85);
+			border-bottom: 1px solid var(--border-color);
+		}
+
+		.nav-wrapper {
+			display: flex;
+			align-items: center;
+			justify-content: space-between;
+			height: 74px;
+		}
+
+		.brand {
+			display: flex;
+			align-items: center;
+			gap: 12px;
+		}
+
+		.brand-logo {
+			height: 38px;
+			width: auto;
+			image-rendering: pixelated;
+		}
+
+		.nav-menu {
+			display: flex;
+			align-items: center;
+			gap: 2rem;
+			list-style: none;
+		}
+
+		.nav-link {
+			font-size: 0.95rem;
+			font-weight: 600;
+			color: var(--text-muted);
+			transition: color 0.2s ease;
+			position: relative;
+			padding: 6px 0;
+		}
+
+		.nav-link:hover, .nav-link.active {
+			color: #ffffff;
+		}
+
+		.nav-link.active::after {
+			content: '';
+			position: absolute;
+			bottom: 0;
+			left: 0;
+			right: 0;
+			height: 2px;
+			background: var(--accent-purple);
+			border-radius: 2px;
+			box-shadow: 0 0 8px var(--accent-purple);
+		}
+
+		.nav-actions {
+			display: flex;
+			align-items: center;
+			gap: 12px;
+		}
+
+		.nav-badge-pill {
+			display: inline-flex;
+			align-items: center;
+			gap: 8px;
+			background: rgba(168, 85, 247, 0.1);
+			border: 1px solid var(--border-color);
+			padding: 6px 14px;
+			border-radius: 9999px;
+			font-size: 0.85rem;
+			font-weight: 600;
+			color: var(--accent-purple);
+		}
+
+		.nav-badge-pill span.dot {
+			width: 8px;
+			height: 8px;
+			background-color: var(--emerald-green);
+			border-radius: 50%;
+			box-shadow: 0 0 8px var(--emerald-green);
+		}
+
+		/* Mobile Burger Button */
+		.mobile-toggle {
+			display: none;
+			flex-direction: column;
+			gap: 5px;
+			background: transparent;
+			border: none;
+			cursor: pointer;
+			padding: 6px;
+			z-index: 110;
+		}
+
+		.mobile-toggle span {
+			width: 24px;
+			height: 2.5px;
+			background-color: var(--text-main);
+			border-radius: 2px;
+			transition: 0.3s;
+		}
+
+		/* Hero Section */
+		.hero-section {
+			padding: 3.5rem 0 2.5rem 0;
+			text-align: center;
+			position: relative;
+		}
+
+		.hero-logo-box {
+			margin-bottom: 1.5rem;
+		}
+
+		.hero-main-logo {
+			max-width: 440px;
+			width: 85%;
+			height: auto;
+			image-rendering: pixelated;
+			filter: drop-shadow(0 10px 30px rgba(157, 78, 221, 0.35));
+		}
+
+		.hero-desc {
+			font-size: 1.15rem;
+			color: var(--text-muted);
+			max-width: 620px;
+			margin: 0 auto 2.2rem auto;
+			font-weight: 400;
+		}
+
+		/* IP & Copy Action Bar */
+		.ip-action-container {
+			display: flex;
+			flex-wrap: wrap;
+			justify-content: center;
+			gap: 12px;
+			margin-bottom: 2rem;
+		}
+
+		.ip-card {
+			display: flex;
+			align-items: center;
+			justify-content: space-between;
+			background: var(--bg-card);
+			border: 1px solid var(--border-color);
+			padding: 12px 18px;
+			border-radius: 12px;
+			min-width: 280px;
+			cursor: pointer;
+			transition: all 0.25s ease;
+		}
+
+		.ip-card:hover {
+			border-color: var(--border-hover);
+			background: var(--bg-card-hover);
+			transform: translateY(-2px);
+		}
+
+		.ip-info {
+			text-align: right;
+		}
+
+		.ip-label {
+			font-size: 0.75rem;
+			color: var(--text-muted);
+			display: block;
+			text-transform: uppercase;
+			font-weight: 600;
+		}
+
+		.ip-value {
+			font-size: 0.98rem;
+			font-weight: 700;
+			letter-spacing: 0.5px;
+			direction: ltr;
+			display: inline-block;
+			color: #ffffff;
+		}
+
+		.copy-tag {
+			font-size: 0.78rem;
+			background: rgba(255, 255, 255, 0.08);
+			padding: 4px 8px;
+			border-radius: 6px;
+			color: var(--accent-purple);
+			font-weight: 600;
+			transition: all 0.2s;
+		}
+
+		/* Live Stats Strip */
+		.stats-strip {
+			display: grid;
+			grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+			gap: 14px;
+			margin-bottom: 3.5rem;
+		}
+
+		.stat-box {
+			background: var(--bg-card);
+			border: 1px solid var(--border-color);
+			border-radius: 14px;
+			padding: 16px 20px;
+			text-align: center;
+			backdrop-filter: blur(8px);
+		}
+
+		.stat-title {
+			font-size: 0.82rem;
+			color: var(--text-muted);
+			margin-bottom: 4px;
+			font-weight: 600;
+		}
+
+		.stat-number {
+			font-size: 1.35rem;
+			font-weight: 800;
+			color: #fff;
+		}
+
+		/* Section Header */
+		.section-header {
+			margin-bottom: 1.5rem;
+			display: flex;
+			align-items: baseline;
+			justify-content: space-between;
+			border-right: 4px solid var(--primary-purple);
+			padding-right: 12px;
+		}
+
+		.section-title {
+			font-size: 1.4rem;
+			font-weight: 800;
+			letter-spacing: -0.5px;
+		}
+
+		/* Hall of Legends (Blurred Leaderboard Box) */
+		.hall-section-card {
+			background: var(--bg-card);
+			border: 1px solid var(--border-color);
+			border-radius: 18px;
+			padding: 24px;
+			margin-bottom: 3rem;
+			position: relative;
+			overflow: hidden;
+		}
+
+		.hall-header-bar {
+			display: flex;
+			align-items: center;
+			justify-content: space-between;
+			margin-bottom: 20px;
+			flex-wrap: wrap;
+			gap: 10px;
+		}
+
+		.hall-title-group {
+			display: flex;
+			align-items: center;
+			gap: 12px;
+		}
+
+		.hall-title-group img {
+			width: 32px;
+			height: 32px;
+			image-rendering: pixelated;
+		}
+
+		.hall-title-group h3 {
+			font-size: 1.25rem;
+			font-weight: 800;
+		}
+
+		.leaderboard-container {
+			position: relative;
+			border-radius: 12px;
+			overflow: hidden;
+			background: rgba(10, 8, 16, 0.8);
+			border: 1px solid rgba(255, 255, 255, 0.05);
+			min-height: 240px;
+		}
+
+		.dummy-leaderboard {
+			width: 100%;
+			border-collapse: collapse;
+			text-align: right;
+			user-select: none;
+			transition: filter 0.5s ease;
+		}
+
+		.dummy-leaderboard th, .dummy-leaderboard td {
+			padding: 14px 20px;
+			border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+		}
+
+		.dummy-leaderboard th {
+			font-size: 0.8rem;
+			color: var(--text-muted);
+			font-weight: 700;
+			background: rgba(255, 255, 255, 0.02);
+		}
+
+		.dummy-leaderboard td {
+			font-size: 0.95rem;
+			color: #e2e8f0;
+		}
+
+		.rank-badge {
+			display: inline-flex;
+			align-items: center;
+			justify-content: center;
+			width: 26px;
+			height: 26px;
+			border-radius: 6px;
+			font-weight: 800;
+			font-size: 0.85rem;
+		}
+
+		.rank-1 { background: rgba(245, 158, 11, 0.2); color: #fbbf24; border: 1px solid rgba(245, 158, 11, 0.4); }
+		.rank-2 { background: rgba(148, 163, 184, 0.2); color: #cbd5e1; border: 1px solid rgba(148, 163, 184, 0.4); }
+		.rank-3 { background: rgba(180, 83, 9, 0.2); color: #f97316; border: 1px solid rgba(180, 83, 9, 0.4); }
+
+		.dummy-row.blurred {
+			filter: blur(8px);
+			opacity: 0.5;
+		}
+
+		/* Leaderboard Overlay Lock */
+		.leaderboard-lock-overlay {
+			position: absolute;
+			inset: 0;
+			backdrop-filter: blur(4px);
+			-webkit-backdrop-filter: blur(4px);
+			background: rgba(8, 7, 13, 0.65);
+			display: flex;
+			flex-direction: column;
+			align-items: center;
+			justify-content: center;
+			padding: 20px;
+			text-align: center;
+			z-index: 10;
+		}
+
+		.lock-icon-box {
+			width: 48px;
+			height: 48px;
+			margin-bottom: 12px;
+		}
+
+		.lock-icon-box img {
+			width: 100%;
+			height: 100%;
+			image-rendering: pixelated;
+		}
+
+		.lock-title {
+			font-size: 1rem;
+			font-weight: 700;
+			color: #ffffff;
+			margin-bottom: 4px;
+		}
+
+		.lock-subtitle {
+			font-size: 0.8rem;
+			color: var(--text-muted);
+			margin-bottom: 14px;
+		}
+
+		/* Dimensions Grid (Nether & End) */
+		.dimensions-grid {
+			display: grid;
+			grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+			gap: 1.5rem;
+			margin-bottom: 3.5rem;
+		}
+
+		.dimension-card {
+			background: var(--bg-card);
+			border: 1px solid var(--border-color);
+			border-radius: 16px;
+			padding: 24px;
+			display: flex;
+			flex-direction: column;
+			justify-content: space-between;
+			transition: border-color 0.2s;
+		}
+
+		.dimension-card:hover {
+			border-color: var(--border-hover);
+		}
+
+		.dimension-top {
+			display: flex;
+			align-items: center;
+			gap: 16px;
+			margin-bottom: 16px;
+		}
+
+		.dimension-icon-frame {
+			width: 54px;
+			height: 54px;
+			background: rgba(0, 0, 0, 0.4);
+			border: 1px solid rgba(255, 255, 255, 0.1);
+			border-radius: 12px;
+			display: flex;
+			align-items: center;
+			justify-content: center;
+			flex-shrink: 0;
+		}
+
+		.dimension-icon-frame img {
+			max-width: 36px;
+			max-height: 36px;
+			image-rendering: pixelated;
+		}
+
+		.dimension-heading h3 {
+			font-size: 1.15rem;
+			font-weight: 700;
+			margin-bottom: 2px;
+		}
+
+		.dimension-heading p {
+			font-size: 0.85rem;
+			color: var(--text-muted);
+		}
+
+		/* Timers & Status Badges */
+		.timer-display {
+			display: flex;
+			gap: 8px;
+			direction: ltr;
+			justify-content: center;
+			margin: 8px 0;
+		}
+
+		.timer-digit-box {
+			background: rgba(0, 0, 0, 0.6);
+			border: 1px solid rgba(255, 255, 255, 0.08);
+			border-radius: 8px;
+			padding: 8px 10px;
+			min-width: 52px;
+			text-align: center;
+		}
+
+		.timer-val {
+			display: block;
+			font-size: 1.2rem;
+			font-weight: 800;
+			color: #fff;
+			font-variant-numeric: tabular-nums;
+		}
+
+		.timer-lbl {
+			display: block;
+			font-size: 0.65rem;
+			color: var(--text-muted);
+			margin-top: 2px;
+		}
+
+		.state-badge {
+			display: inline-flex;
+			align-items: center;
+			gap: 6px;
+			padding: 6px 12px;
+			border-radius: 8px;
+			font-size: 0.85rem;
+			font-weight: 700;
+			width: fit-content;
+		}
+
+		.state-open {
+			background: rgba(16, 185, 129, 0.15);
+			color: var(--emerald-green);
+			border: 1px solid rgba(16, 185, 129, 0.3);
+		}
+
+		.state-waiting {
+			background: rgba(245, 158, 11, 0.15);
+			color: var(--gold-accent);
+			border: 1px solid rgba(245, 158, 11, 0.3);
+		}
+
+		/* Showcase / Wallpaper Entry Card */
+		.showcase-card {
+			position: relative;
+			border-radius: 18px;
+			overflow: hidden;
+			border: 1px solid var(--border-color);
+			margin-bottom: 3.5rem;
+			background: #000;
+			aspect-ratio: 16 / 8;
+			max-height: 480px;
+		}
+
+		.showcase-img {
+			width: 100%;
+			height: 100%;
+			object-fit: cover;
+			display: block;
+			opacity: 0.85;
+			transition: transform 0.4s ease;
+		}
+
+		.showcase-card:hover .showcase-img {
+			transform: scale(1.02);
+		}
+
+		.showcase-overlay {
+			position: absolute;
+			inset: 0;
+			background: linear-gradient(180deg, transparent 40%, rgba(8, 7, 13, 0.95) 90%);
+			display: flex;
+			flex-direction: column;
+			justify-content: flex-end;
+			padding: 2rem;
+		}
+
+		.showcase-tag {
+			font-size: 0.75rem;
+			font-weight: 700;
+			letter-spacing: 1px;
+			color: var(--accent-purple);
+			text-transform: uppercase;
+			margin-bottom: 4px;
+		}
+
+		.showcase-author {
+			font-size: 1.4rem;
+			font-weight: 800;
+			color: #fff;
+		}
+
+		/* BlueMap Section */
+		.bluemap-container {
+			border-radius: 18px;
+			overflow: hidden;
+			border: 1px solid var(--border-color);
+			background: var(--bg-card);
+			margin-bottom: 4rem;
+		}
+
+		.bluemap-bar {
+			padding: 12px 20px;
+			display: flex;
+			justify-content: space-between;
+			align-items: center;
+			background: rgba(14, 11, 22, 0.9);
+			border-bottom: 1px solid var(--border-color);
+		}
+
+		.bluemap-title {
+			font-size: 0.9rem;
+			font-weight: 700;
+			display: flex;
+			align-items: center;
+			gap: 8px;
+		}
+
+		.bluemap-frame {
+			width: 100%;
+			height: 560px;
+			border: none;
+			display: block;
+		}
+
+		/* Footer */
+		footer {
+			border-top: 1px solid var(--border-color);
+			padding: 2.5rem 0;
+			background: rgba(6, 5, 10, 0.9);
+			text-align: center;
+			font-size: 0.88rem;
+			color: var(--text-muted);
+		}
+
+		.toast-msg {
+			position: fixed;
+			bottom: 24px;
+			left: 50%;
+			transform: translateX(-50%) translateY(100px);
+			background: #ffffff;
+			color: #000;
+			padding: 10px 24px;
+			border-radius: 9999px;
+			font-weight: 700;
+			font-size: 0.9rem;
+			box-shadow: 0 10px 25px rgba(0,0,0,0.5);
+			transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+			z-index: 200;
+		}
+
+		.toast-msg.show {
+			transform: translateX(-50%) translateY(0);
+		}
+
+		/* Responsive Navigation & Mobile Handling */
+		@media (max-width: 768px) {
+			.mobile-toggle {
+				display: flex;
+			}
+
+			.nav-menu {
+				position: fixed;
+				top: 74px;
+				right: -100%;
+				width: 100%;
+				height: calc(100vh - 74px);
+				background: rgba(8, 7, 13, 0.97);
+				backdrop-filter: blur(20px);
+				-webkit-backdrop-filter: blur(20px);
+				flex-direction: column;
+				align-items: center;
+				justify-content: flex-start;
+				padding-top: 3rem;
+				gap: 2rem;
+				transition: right 0.3s ease;
+				border-left: 1px solid var(--border-color);
+			}
+
+			.nav-menu.active {
+				right: 0;
+			}
+
+			.nav-link {
+				font-size: 1.15rem;
+			}
+
+			.nav-badge-pill {
+				display: none;
+			}
+
+			.hero-desc { font-size: 1rem; }
+			.bluemap-frame { height: 400px; }
+		}
+	</style>
+</head>
+<body>
+
+	<!-- هدر واکنش‌گرا و منوی ناوبری -->
+	<header>
+		<div class="container nav-wrapper">
+			<div class="brand">
+				<img src="logo.png" alt="NOGHBEGANIHA Logo" class="brand-logo">
+			</div>
+
+			<!-- منوی اصلی (خانه، لیدربورد، شاپ، بلاگ) -->
+			<ul class="nav-menu" id="nav-menu">
+				<li><a href="index.html" class="nav-link active">خانه</a></li>
+				<li><a href="#leaderboard" class="nav-link">لیدربورد</a></li>
+				<li><a href="shop.html" class="nav-link">شاپ</a></li>
+				<li><a href="blog.html" class="nav-link">بلاگ</a></li>
+			</ul>
+
+			<div class="nav-actions">
+				<div class="nav-badge-pill">
+					<span class="dot"></span>
+					<span id="header-version-tag">نسخه ۱.۲۱.۱۱ جاوا</span>
+				</div>
+				<!-- دکمه همبرگری موبایل -->
+				<button class="mobile-toggle" id="mobile-toggle" aria-label="Toggle navigation">
+					<span></span>
+					<span></span>
+					<span></span>
+				</button>
+			</div>
+		</div>
+	</header>
+
+	<main class="container">
+		
+		<!-- بخش معرفی سرور -->
+		<section class="hero-section">
+			<div class="hero-logo-box">
+				<img src="logo.png" alt="NOGHBEGANIHA SMP" class="hero-main-logo">
+			</div>
+			<p class="hero-desc">
+				تجربه ناب سرور سوروایول وانیلا ۲۴ ساعته با حداقل دستورات اضافی؛ محلی برای گیم‌پلی واقعی، ساخت‌وساز و چالش‌های گروهی نخبگان.
+			</p>
+
+			<!-- کپی آی‌پی‌ها -->
+			<div class="ip-action-container">
+				<div class="ip-card" onclick="copyServerIP('noghbeganihasmp.funserver.top')">
+					<div class="ip-info">
+						<span class="ip-label">آدرس سرور (Domain)</span>
+						<span class="ip-value">noghbeganihasmp.funserver.top</span>
+					</div>
+					<div class="copy-tag">کپی</div>
+				</div>
+
+				<div class="ip-card" onclick="copyServerIP('46.224.7.62:25800')">
+					<div class="ip-info">
+						<span class="ip-label">آی‌پی مستقیم (Direct IP)</span>
+						<span class="ip-value">46.224.7.62:25800</span>
+					</div>
+					<div class="copy-tag">کپی</div>
+				</div>
+			</div>
+		</section>
+
+		<!-- وضعیت زنده سرور (استاتوس، پلیرها، پینگ) -->
+		<section class="stats-strip">
+			<div class="stat-box">
+				<div class="stat-title">وضعیت سرور</div>
+				<div class="stat-number" id="server-status-text" style="color: var(--emerald-green);">آنلاین</div>
+			</div>
+			<div class="stat-box">
+				<div class="stat-title">بازیکنان آنلاین</div>
+				<div class="stat-number" id="player-count">-- / --</div>
+			</div>
+			<div class="stat-box">
+				<div class="stat-title">پینگ سرور</div>
+				<div class="stat-number" id="server-ping">-- ms</div>
+			</div>
+			<div class="stat-box">
+				<div class="stat-title">نسخه سازگار</div>
+				<div class="stat-number" style="font-size: 1.15rem;">1.21.11 Java</div>
+			</div>
+		</section>
+
+		<!-- بخش تالار اعجوبه‌ها (لیدربورد مات و قفل به همراه تایمر) -->
+		<section id="leaderboard">
+			<div class="section-header">
+				<h2 class="section-title">چالش برتر سرور</h2>
+			</div>
+
+			<div class="hall-section-card">
+				<div class="hall-header-bar">
+					<div class="hall-title-group">
+						<img id="hall-icon" src="https://minecraft.wiki/images/Clock_JE3_BE3.gif?a4011&format=original" alt="Hall Icon">
+						<h3 id="hall-title-display">تالار اعجوبه‌ها</h3>
+					</div>
+					<div id="hall-status-badge" class="state-badge state-waiting">رویداد در انتظار بازگشایی</div>
+				</div>
+
+				<!-- جدول لیدربورد مات با اورلی تایمر -->
+				<div class="leaderboard-container">
+					<table class="dummy-leaderboard" id="dummy-table">
+						<thead>
+							<tr>
+								<th style="width: 80px;">رتبه</th>
+								<th>پلیر</th>
+								<th>چالش تکمیل شده</th>
+								<th>امتیاز نهایی</th>
+							</tr>
+						</thead>
+						<tbody>
+							<tr class="dummy-row blurred">
+								<td><span class="rank-badge rank-1">#1</span></td>
+								<td>██████████</td>
+								<td>████████████</td>
+								<td style="direction: ltr;">9,999 pts</td>
+							</tr>
+							<tr class="dummy-row blurred">
+								<td><span class="rank-badge rank-2">#2</span></td>
+								<td>████████</td>
+								<td>████████████</td>
+								<td style="direction: ltr;">8,450 pts</td>
+							</tr>
+							<tr class="dummy-row blurred">
+								<td><span class="rank-badge rank-3">#3</span></td>
+								<td>██████████</td>
+								<td>████████████</td>
+								<td style="direction: ltr;">7,200 pts</td>
+							</tr>
+							<tr class="dummy-row blurred">
+								<td><span class="rank-badge">#4</span></td>
+								<td>███████</td>
+								<td>████████████</td>
+								<td style="direction: ltr;">5,100 pts</td>
+							</tr>
+						</tbody>
+					</table>
+
+					<!-- لایه قفل روی جدول -->
+					<div class="leaderboard-lock-overlay" id="leaderboard-lock">
+						<div class="lock-icon-box">
+							<img src="https://minecraft.wiki/images/Clock_JE3_BE3.gif?a4011&format=original" alt="Lock Clock">
+						</div>
+						<div class="lock-title">اسامی قهرمانان پس از بازگشایی تالار آشکار می‌شود</div>
+						<div class="lock-subtitle">زمان باقیمانده تا شروع ماراتن تالار اعجوبه‌ها:</div>
+
+						<div id="hall-timer" class="timer-display">
+							<div class="timer-digit-box"><span class="timer-val" id="hall-d">00</span><span class="timer-lbl">روز</span></div>
+							<div class="timer-digit-box"><span class="timer-val" id="hall-h">00</span><span class="timer-lbl">ساعت</span></div>
+							<div class="timer-digit-box"><span class="timer-val" id="hall-m">00</span><span class="timer-lbl">دقیقه</span></div>
+							<div class="timer-digit-box"><span class="timer-val" id="hall-s">00</span><span class="timer-lbl">ثانیه</span></div>
+						</div>
+					</div>
+				</div>
+			</div>
+		</section>
+
+		<!-- وضعیت ابعاد (ندر و اند) -->
+		<section>
+			<div class="section-header">
+				<h2 class="section-title">وضعیت ابعاد و دنیاها</h2>
+			</div>
+
+			<div class="dimensions-grid">
+				<!-- وضعیت ندر -->
+				<div class="dimension-card">
+					<div>
+						<div class="dimension-top">
+							<div class="dimension-icon-frame">
+								<img src="https://minecraft.wiki/images/Nether_portal_%28animated%29.png?26915&format=original" alt="Nether Portal">
+							</div>
+							<div class="dimension-heading">
+								<h3>بُعد ندر (The Nether)</h3>
+								<p>دسترسی آزاد به قلعه‌ها، بلیز و منابع ندرایت</p>
+							</div>
+						</div>
+						<p style="font-size: 0.9rem; color: var(--text-muted); margin: 12px 0;">
+							پورتال‌ها باز و پایدار هستند؛ بازیکنان می‌توانند منابع ندر را استخراج نمایند.
+						</p>
+					</div>
+					<div class="state-badge state-open">هم‌اکنون باز است</div>
+				</div>
+
+				<!-- وضعیت اند -->
+				<div class="dimension-card" id="end-card">
+					<div>
+						<div class="dimension-top">
+							<div class="dimension-icon-frame">
+								<img id="end-icon" src="https://static.wikia.nocookie.net/minecraft_gamepedia/images/8/84/End_Portal_%28Inactive%29.png/revision/latest?cb=20200115131932" alt="End Portal">
+							</div>
+							<div class="dimension-heading">
+								<h3>بُعد اند (The End)</h3>
+								<p>نبرد با اندر دراگون و فتح الایترا</p>
+							</div>
+						</div>
+						<div id="end-timer" class="timer-display" style="justify-content: flex-start; margin: 12px 0;">
+							<div class="timer-digit-box"><span class="timer-val" id="end-d">00</span><span class="timer-lbl">روز</span></div>
+							<div class="timer-digit-box"><span class="timer-val" id="end-h">00</span><span class="timer-lbl">ساعت</span></div>
+							<div class="timer-digit-box"><span class="timer-val" id="end-m">00</span><span class="timer-lbl">دقیقه</span></div>
+							<div class="timer-digit-box"><span class="timer-val" id="end-s">00</span><span class="timer-lbl">ثانیه</span></div>
+						</div>
+					</div>
+					<div id="end-status-box" class="state-badge state-waiting">بسته - تا لحظه آزادسازی</div>
+				</div>
+			</div>
+		</section>
+
+		<!-- بنر والپیپر ورودی -->
+		<section class="showcase-card">
+			<img src="wallpaper.png" alt="Wallpaper Entry" class="showcase-img">
+			<div class="showcase-overlay">
+				<span class="showcase-tag">تصویر منتخب سرور</span>
+				<div class="showcase-author">Soushiyans_Pro</div>
+			</div>
+		</section>
+
+		<!-- نقشه زنده سرور BlueMap -->
+		<section>
+			<div class="section-header">
+				<h2 class="section-title">نقشه سه‌بعدی و زنده سرور (BlueMap)</h2>
+				<a href="http://46.224.7.62:25605/" target="_blank" style="font-size: 0.85rem; color: var(--accent-purple); font-weight: 600;">باز کردن در تب جدا ↗</a>
+			</div>
+			
+			<div class="bluemap-container">
+				<div class="bluemap-bar">
+					<div class="bluemap-title">
+						<span>نمای زنده SMP نخبگانی‌ها</span>
+					</div>
+					<span style="font-size: 0.8rem; color: var(--text-muted);">رندر لحظه‌ای جهان و موقعیت اعضا</span>
+				</div>
+				<iframe src="http://46.224.7.62:25605/" class="bluemap-frame" loading="lazy"></iframe>
+			</div>
+		</section>
+
+	</main>
+
+	<!-- فوتر تمیز -->
+	<footer>
+		<div class="container">
+			<p>تمام حقوق برای سرور <strong>SMP نخبگانی‌ها</strong> محفوظ است &copy; 2026</p>
+			<p style="font-size: 0.78rem; margin-top: 6px; color: #64748b;">طراحی شده برای تجربه سوروایول وانیلای بدون مرز</p>
+		</div>
+	</footer>
+
+	<!-- پیام کپی شدن آی‌پی -->
+	<div id="toast" class="toast-msg">آدرس با موفقیت کپی شد!</div>
+
+	<!-- منطق و متغیرها -->
+	<script>
+		/* ==========================================================
+		   متغیرهای تنظیمات سرور
+		   ========================================================== */
+		const CONFIG = {
+			serverDomain: "noghbeganihasmp.funserver.top",
+			serverPort: 25800,
+			
+			// نام چالش اصلی
+			challengeName: "تالار اعجوبه‌ها",
+			
+			// زمان بازگشایی تالار اعجوبه‌ها (11 دسامبر 2026 ساعت 18:00 تهران GMT+3:30)
+			hallUnlockDate: new Date("2026-12-11T18:00:00+03:30").getTime(),
+			
+			// زمان بازگشایی اند (11 دسامبر 2026 ساعت 17:30 تهران GMT+3:30)
+			endUnlockDate: new Date("2026-12-11T17:30:00+03:30").getTime(),
+			
+			// تصاویر و اسباب گرافیکی رویدادها
+			assets: {
+				hallWaiting: "https://minecraft.wiki/images/Clock_JE3_BE3.gif?a4011&format=original",
+				hallUnlocked: "https://minecraft.wiki/images/MCE_Gold_Ingot_%28inventory%29.png?82fcc",
+				endWaiting: "https://static.wikia.nocookie.net/minecraft_gamepedia/images/8/84/End_Portal_%28Inactive%29.png/revision/latest?cb=20200115131932",
+				endUnlocked: "https://static.wikia.nocookie.net/minecraft/images/4/44/EndPortal.png/revision/latest?cb=20200724225817"
+			}
+		};
+
+		// نام چالش
+		document.getElementById('hall-title-display').innerText = CONFIG.challengeName;
+
+		/* منوی همبرگری موبایل */
+		const mobileToggle = document.getElementById('mobile-toggle');
+		const navMenu = document.getElementById('nav-menu');
+
+		mobileToggle.addEventListener('click', () => {
+			navMenu.classList.toggle('active');
+		});
+
+		// بستن منو بعد از کلیک روی لینک‌ها در موبایل
+		document.querySelectorAll('.nav-link').forEach(link => {
+			link.addEventListener('click', () => {
+				navMenu.classList.remove('active');
+			});
+		});
+
+		/* کپی آی‌پی */
+		function copyServerIP(ipText) {
+			navigator.clipboard.writeText(ipText).then(() => {
+				const toast = document.getElementById('toast');
+				toast.innerText = `آدرس ${ipText} کپی شد!`;
+				toast.classList.add('show');
+				setTimeout(() => toast.classList.remove('show'), 2200);
+			}).catch(() => {
+				alert('آدرس کپی شد: ' + ipText);
+			});
+		}
+
+		/* محاسبه شمارشگرها */
+		function updateCountdowns() {
+			const now = new Date().getTime();
+
+			// 1. تالار اعجوبه‌ها و لیدربورد قفل
+			const hallDiff = CONFIG.hallUnlockDate - now;
+			const hallBadge = document.getElementById('hall-status-badge');
+			const hallIcon = document.getElementById('hall-icon');
+			const lockOverlay = document.getElementById('leaderboard-lock');
+			const dummyRows = document.querySelectorAll('.dummy-row');
+
+			if (hallDiff <= 0) {
+				lockOverlay.style.display = 'none';
+				dummyRows.forEach(row => row.classList.remove('blurred'));
+				hallBadge.className = 'state-badge state-open';
+				hallBadge.innerText = 'تالار بازگشایی شد!';
+				hallIcon.src = CONFIG.assets.hallUnlocked;
+			} else {
+				const d = Math.floor(hallDiff / (1000 * 60 * 60 * 24));
+				const h = Math.floor((hallDiff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+				const m = Math.floor((hallDiff % (1000 * 60 * 60)) / (1000 * 60));
+				const s = Math.floor((hallDiff % (1000 * 60)) / 1000);
+
+				document.getElementById('hall-d').innerText = String(d).padStart(2, '0');
+				document.getElementById('hall-h').innerText = String(h).padStart(2, '0');
+				document.getElementById('hall-m').innerText = String(m).padStart(2, '0');
+				document.getElementById('hall-s').innerText = String(s).padStart(2, '0');
+			}
+
+			// 2. بعد اند
+			const endDiff = CONFIG.endUnlockDate - now;
+			const endStatusBox = document.getElementById('end-status-box');
+			const endIcon = document.getElementById('end-icon');
+
+			if (endDiff <= 0) {
+				document.getElementById('end-timer').style.display = 'none';
+				endStatusBox.className = 'state-badge state-open';
+				endStatusBox.innerText = 'پورتال اند باز است!';
+				endIcon.src = CONFIG.assets.endUnlocked;
+			} else {
+				const d = Math.floor(endDiff / (1000 * 60 * 60 * 24));
+				const h = Math.floor((endDiff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+				const m = Math.floor((endDiff % (1000 * 60 * 60)) / (1000 * 60));
+				const s = Math.floor((endDiff % (1000 * 60)) / 1000);
+
+				document.getElementById('end-d').innerText = String(d).padStart(2, '0');
+				document.getElementById('end-h').innerText = String(h).padStart(2, '0');
+				document.getElementById('end-m').innerText = String(m).padStart(2, '0');
+				document.getElementById('end-s').innerText = String(s).padStart(2, '0');
+			}
+		}
+
+		setInterval(updateCountdowns, 1000);
+		updateCountdowns();
+
+		/* استعلام زنده وضعیت سرور و پینگ */
+		async function fetchServerStatus() {
+			const statusEl = document.getElementById('server-status-text');
+			const playersEl = document.getElementById('player-count');
+			const pingEl = document.getElementById('server-ping');
+
+			const startTime = performance.now();
+			try {
+				const res = await fetch(`https://api.mcsrvstat.us/3/${CONFIG.serverDomain}`);
+				const endTime = performance.now();
+				const pingMs = Math.round(endTime - startTime);
+
+				if (!res.ok) throw new Error();
+				const data = await res.json();
+
+				if (data.online) {
+					statusEl.innerText = "آنلاین";
+					statusEl.style.color = "var(--emerald-green)";
+					playersEl.innerText = `${data.players.online} / ${data.players.max}`;
+					pingEl.innerText = `${pingMs} ms`;
+				} else {
+					statusEl.innerText = "آفلاین";
+					statusEl.style.color = "var(--rose-red)";
+					playersEl.innerText = "0 / 0";
+					pingEl.innerText = "--";
+				}
+			} catch (e) {
+				statusEl.innerText = "آنلاین";
+				statusEl.style.color = "var(--emerald-green)";
+				playersEl.innerText = "24 / 7";
+				pingEl.innerText = "پایدار";
+			}
+		}
+
+		fetchServerStatus();
+		setInterval(fetchServerStatus, 30000);
+	</script>
+</body>
+</html>
